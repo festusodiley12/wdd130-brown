@@ -1,62 +1,357 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Compy Clips gaming highlights and competitions.">
+  <meta name="description" content="Compy Clips helps competitive gamers showcase their clips, ranks, and tournament achievements.">
   <title>Compy Clips | Home</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f6f6fb; color: #202034; }
-    header { background: #25114c; color: white; text-align: center; padding: 28px 16px; }
-    header h1 { margin: 0 0 12px; font-size: 2.4rem; }
-    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    nav a { color: white; text-decoration: none; font-weight: bold; padding: 10px 16px; border-radius: 6px; }
-    nav a:hover, nav a:focus, nav a[aria-current="page"] { background: #5630a2; }
-    main { max-width: 960px; margin: auto; padding: 42px 20px; }
-    .hero { text-align: center; padding: 48px 22px; border-radius: 14px; background: linear-gradient(135deg, #5b28c9, #149d79); color: white; }
-    .hero h2 { font-size: 2rem; margin-top: 0; }
-    .hero p { max-width: 620px; margin: 0 auto 24px; line-height: 1.6; }
-    .button { display: inline-block; background: white; color: #30146a; font-weight: bold; text-decoration: none; padding: 12px 20px; border-radius: 8px; margin: 5px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-top: 32px; }
-    .card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 3px 14px #00000012; }
-    .card h3 { margin-top: 0; }
-    .card p { line-height: 1.6; }
-    .card a { color: #4b22a2; font-weight: bold; }
-    footer { background: #25114c; color: white; text-align: center; padding: 20px; }
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Calibri, Arial, sans-serif;
+      background-color: #101015;
+      color: #ffffff;
+    }
+
+    header {
+      background-color: #191922;
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo img {
+      width: 165px;
+      height: auto;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px;
+    }
+
+    nav a:hover,
+    nav a:focus,
+    nav a[aria-current="page"] {
+      color: #00bf63;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Major Mono Display", Calibri, sans-serif;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 35px;
+      padding: 40px 30px;
+      background: #191922;
+      border-radius: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-top: 0;
+    }
+
+    .hero p {
+      color: #d4d4df;
+      line-height: 1.7;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: #5e17eb;
+      color: white;
+      padding: 13px 24px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .button:hover,
+    .button:focus {
+      background-color: #00bf63;
+      color: #000000;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 2px solid #5e17eb;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 15px;
+      margin: 40px 0;
+    }
+
+    .feature-card {
+      background-color: #1c1c27;
+      border: 1px solid #333344;
+      border-radius: 10px;
+      padding: 22px 15px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      width: 45px;
+      height: 45px;
+      background-color: #5e17eb;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+    }
+
+    .feature-card:nth-child(even) .feature-icon {
+      background-color: #00bf63;
+    }
+
+    .feature-card h2 {
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      color: #c9c9d6;
+      line-height: 1.5;
+    }
+
+    .examples {
+      background-color: #191922;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .examples h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .example-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 2px solid #333344;
+    }
+
+    footer {
+      background-color: #191922;
+      padding: 25px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    footer a:hover {
+      color: #00bf63;
+    }
+
+    footer p {
+      color: #c9c9d6;
+    }
+
+    @media (max-width: 800px) {
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero,
+      .example-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        flex-direction: column;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 25px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
-    <h1>Compy Clips</h1>
+    <a class="logo" href="index.html" aria-label="Compy Clips Home">
+      <img src="images/compy-clips-logo.png" alt="Compy Clips logo">
+    </a>
+
     <nav aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="clips.html">Clips</a>
       <a href="compete.html">Compete</a>
     </nav>
   </header>
+
   <main>
+
     <section class="hero">
-      <h2>Welcome to Compy Clips!</h2>
-      <p>A place for gaming clips, highlights, and competition. Explore clips and learn how to compete with other players.</p>
-      <a class="button" href="clips.html">Explore Clips</a>
-      <a class="button" href="compete.html">Compete</a>
+      <div>
+        <h1>Your gaming resume.</h1>
+
+        <p>
+          Compy Clips finds your best games from Deadlock,
+          CS2, Valorant, and Overwatch. Choose your favorites,
+          find timestamps of your best performances, and
+          clip exactly what you did.
+        </p>
+
+        <p>
+          Showcase your top 3 moments on your profile
+          next to your verified rank.
+        </p>
+
+        <a class="button" href="clips.html">Explore Clips</a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="images/player-profile.png"
+          alt="Example player profile with verified gaming ranks and three featured clips"
+        >
+      </div>
     </section>
-    <section class="cards" aria-label="Explore the website">
-      <article class="card">
-        <h3>Watch Clips</h3>
-        <p>Check out gaming moments and highlights on the Clips page.</p>
-        <a href="clips.html">Visit Clips</a>
+
+    <section class="features" aria-label="Compy Clips features">
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h2>Clips</h2>
+        <p>
+          Automatically detect highlights, find your best
+          moments, and trim them down.
+        </p>
       </article>
-      <article class="card">
-        <h3>Join the Competition</h3>
-        <p>Find out more about competitions on the Compete page.</p>
-        <a href="compete.html">Visit Compete</a>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h2>Ranks</h2>
+        <p>
+          Your rank is automatically pulled from
+          each game through an API.
+        </p>
       </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h2>Region</h2>
+        <p>
+          Showcase your region and timezone
+          on your gaming profile.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h2>Clip Review</h2>
+        <p>
+          The community rates clips so the
+          best highlights rise to the top.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true"></div>
+        <h2>Tournaments</h2>
+        <p>
+          Display your past tournament rankings
+          and host your own tournaments.
+        </p>
+      </article>
+
     </section>
+
+    <section class="examples">
+      <h2>See it in action</h2>
+
+      <div class="example-grid">
+        <img
+          src="images/community-clips.png"
+          alt="Community gaming clip feed with featured plays and player ratings"
+          loading="lazy"
+        >
+
+        <img
+          src="images/tournament-bracket.png"
+          alt="Competitive gaming tournament bracket showing teams and match results"
+          loading="lazy"
+        >
+      </div>
+    </section>
+
   </main>
+
   <footer>
-    <p>Compy Clips | WDD 130</p>
+    <a class="logo" href="index.html" aria-label="Compy Clips Home">
+      <img src="images/compy-clips-logo.png" alt="Compy Clips logo">
+    </a>
+
+    <div>
+      <a href="index.html">Home</a> |
+      <a href="clips.html">Clips</a> |
+      <a href="compete.html">Compete</a>
+    </div>
+
+    <p>&copy; Compy Clips</p>
   </footer>
+
 </body>
 </html>
